@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ultra Food</title>
+    <link rel="alternate" hreflang="ar" href="/ar/">
+    <link rel="alternate" hreflang="en" href="/en/">
+    <link rel="alternate" hreflang="x-default" href="/ar/">
+    <meta http-equiv="refresh" content="0;url=/ar/">
+    <script>
+      // Same order the server used: the device's languages first, then the
+      // default. Kept inline so there is no flash of the wrong language.
+      (function () {
+        var supported = ["ar","en"];
+        var base = "";
+        var fallback = "ar";
+        var tags = navigator.languages || [navigator.language || ""];
+        var pick = null;
+        for (var i = 0; i < tags.length && !pick; i++) {
+          var tag = String(tags[i] || "").toLowerCase();
+          if (supported.indexOf(tag) !== -1) { pick = tag; break; }
+          var primary = tag.split("-")[0];
+          if (supported.indexOf(primary) !== -1) { pick = primary; }
+        }
+        location.replace(base + "/" + (pick || fallback) + "/");
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="/ar/">Ultra Food</a></p>
+  </body>
+</html>
